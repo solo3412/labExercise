@@ -1,0 +1,19 @@
+name: CI Pipeline
+
+on:
+  push:
+  pull_request:
+
+job:
+  build:
+    runs-on:ubuntu-latest
+
+    steps:
+    -name: Checkout repository
+    uses: actions/checkout@v4
+
+    -name: Print message & create artifact file
+    run:
+      echo "CI Running"
+      echo "This is a smal artifact created by the workflow" > ci-artifact.txt
+      ls -la
